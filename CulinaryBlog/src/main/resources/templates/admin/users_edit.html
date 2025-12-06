@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org/">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" th:href="@{/styles/admin_styles/user_edit.css}">
+    <title>Редактирование пользователя</title>
+</head>
+<body>
+<div class="header">
+  <span>Администратор: <strong th:text="${currentUser.namePerson}"></strong></span>
+  <form th:action="@{/logout}" method="post">
+    <a href="/index" class="home-link"><- На главную</a>
+    <button type="submit" class="logout-link">Выйти</button>
+  </form>
+</div>
+
+<main class="edit-form-container">
+  <h2>Редактировать пользователя</h2>
+
+  <!-- Привязка к объекту person -->
+  <form th:action="@{/admin/users_edit}" method="post" th:object="${person}">
+    <input type="hidden" th:field="*{id}" />
+
+    <div class="form-group">
+      <label for="namePerson">Имя:</label>
+      <input type="text" id="namePerson" th:field="*{namePerson}" required />
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email:</label>
+      <input type="email" id="email" th:field="*{email}" required />
+    </div>
+
+    <div class="form-group checkbox-group">
+      <label>
+        <input type="checkbox" th:field="*{enabled}" />
+        Активен (если не отмечено — пользователь заблокирован)
+      </label>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-save">Сохранить</button>
+      <a th:href="@{/admin/users}" class="btn-cancel">Отмена</a>
+    </div>
+  </form>
+</main>
+
+<a th:href="@{/admin/users}" class="back-link">← Назад к панели администратора</a>
+</body>
+</html>

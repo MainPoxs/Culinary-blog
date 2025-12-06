@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org/">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/styles/admin_styles/recipe_form.css}">
+    <title>Редактирование рецепта</title>
+</head>
+<body>
+<div class="header">
+    <span>Администратор: <strong th:text="${currentUser.namePerson}"></strong></span>
+    <form th:action="@{/logout}" method="post" style="display:inline;">
+        <a href="/index" class="home-link"><- На главную</a>
+        <button type="submit" class="logout-btn">Выйти</button>
+    </form>
+</div>
+
+<h2>Редактировать рецепт</h2>
+<!-- enctype="multipart/form-data" для загрузки файлов -->
+<form th:action="@{/admin/recipes_edit}" method="post"
+      enctype="multipart/form-data">
+    <input type="hidden" name="id" th:value="${recipe.id}">
+
+    <div class="form-group">
+        <label for="title">Название рецепта:</label>
+        <input type="text" id="title" name="title"
+               th:value="${recipe.title}"
+               required minlength="3" maxlength="255">
+    </div>
+    <!-- accept="image/*" ограничивает выбор только изображениями -->
+    <label for="image">Изображение рецепта</label>
+    <input id="image" type="file" name="uploadedImage" accept="image/*">
+    <div class="form-group">
+        <label for="description">Описание:</label>
+        <textarea id="description" name="description" rows="4" cols="50"
+                  th:text="${recipe.description}"></textarea>
+    </div>
+
+    <div class="form-group">
+        <label for="ingredients">Ингредиенты:</label>
+        <textarea id="ingredients" name="ingredients" required rows="6" cols="50"
+                  th:text="${recipe.ingredients}"></textarea>
+    </div>
+
+    <div class="form-group">
+        <label for="instructions">Инструкции:</label>
+        <textarea id="instructions" name="instructions" required rows="8" cols="50"
+                  th:text="${recipe.instructions}"></textarea>
+    </div>
+
+    <div class="form-group">
+        <label for="blogId">Блог:</label>
+        <select id="blogId" name="blogId" required>
+            <option value="">— Выберите блог —</option>
+            <option th:each="blog : ${blogs}"
+                    th:value="${blog.id}"
+                    th:text="${blog.title + ' (' + blog.author.namePerson + ')'}"
+                    th:selected="${blog.id == recipe.blog.id}">
+            </option>
+        </select>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit">Сохранить изменения</button>
+        <a th:href="@{/admin/recipes}" class="btn-cancel">Отмена</a>
+    </div>
+</form>
+
+</body>
+</html>

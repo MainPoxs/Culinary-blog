@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="styles/stylerecipe.css">
+    <title>Новый рецепт</title>
+</head>
+<body>
+<div class="form-container">
+    <h2>Добавить рецепт</h2>
+
+    <!-- enctype="multipart/form-data" для загрузки файлов -->
+    <form th:action="@{/recipepage}" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="id" th:value="${recipe.id}" />
+        <label for="title">Название рецепта</label>
+        <input id="title" type="text" name="title" required>
+
+    <!-- accept="image/*" ограничивает выбор только изображениями -->
+        <label for="image">Изображение рецепта</label>
+        <input id="image" type="file" name="uploadedImage" accept="image/*">
+
+        <label for="description">Краткое описание</label>
+        <textarea id="description" name="description" rows="3" required></textarea>
+        <label for="ingredients">Ингредиенты</label>
+        <textarea id="ingredients" name="ingredients" rows="6" required>
+        </textarea>
+        <label for="instructions">Пошаговый рецепт</label>
+        <textarea id="instructions" name="instructions" rows="8" required>
+        </textarea>
+        <button type="submit">Сохранить рецепт</button>
+    </form>
+    <a href="/blogpage" class="back-link">← Вернуться в блог</a>
+</div>
+</body>
+</html>

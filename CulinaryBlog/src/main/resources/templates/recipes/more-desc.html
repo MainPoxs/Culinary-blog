@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org/">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" th:href="@{/styles/recipes_styles/more_style.css}">
+    <title>Подробнее</title>
+</head>
+<body>
+<div class="main-container">
+  <a href="/index" class="back-link"><- На главную</a>
+  <h1 th:text="${recipe.title}">Название рецепта</h1>
+  <div class="recipe-detail-container">
+    <div class="recipe-info">
+      <p>
+        <strong>Автор:</strong>
+        <span th:text="${recipe.author.namePerson}">Имя автора</span>
+      </p>
+      <div class="recipe-section">
+        <h2>Описание</h2>
+        <p class="recipe-desc" th:text="${recipe.description} ?:
+         'Без описания'">Описание</p>
+      </div>
+
+      <div class="recipe-section">
+        <h2>Ингредиенты</h2>
+        <p class="recipe-ingredients"
+           th:text="${recipe.ingredients} ?: 'Ингредиенты не указаны'">Ингредиенты</p>
+      </div>
+
+      <div class="recipe-section">
+        <h2>Способ приготовления</h2>
+        <p class="recipe-instructions"
+           th:text="${recipe.instructions} ?: 'Инструкция не указана'">Инструкция</p>
+      </div>
+    </div>
+    <div class="recipe-image-container">
+      <img src="/image/recipe_placeholder.png"
+           alt="Изображение рецепта"
+           class="recipe-image" />
+    </div>
+  </div>
+  <div class="back-link">
+    <a th:href="@{/recipes/list}" class="btn-more">← Вернуться к списку рецептов</a>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org/">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="styles/style.css">
+    <title>Кулинарный блог</title>
+</head>
+    <body>
+    <div class="container">
+
+        <header class="header">
+            <nav class="menu">
+                <ul class="nav nav-top">
+                    <li><a href="/index">Главная</a></li>
+                    <li><a href="/recipes/list">Все рецепты</a></li>
+                    <li><a href="/recipes/top">Рейтинг</a></li>
+                    <li th:if="${currentUser != null}">
+                        <a th:href="@{/blogpage}">Мой блог</a>
+                    </li>
+                    <li th:if="${role == 'ROLE_ADMIN'}">
+                        <a th:href="@{/admin/adminpage}">Административный блог</a>
+                    </li>
+                </ul>
+                <ul class="nav nav-bottom">
+                    <li th:if="${currentUser == null}">
+                        <a href="/login">Войти</a>
+                    </li>
+                    <li th:if="${currentUser == null}">
+                        <a href="/registration">Регистрация</a>
+                    </li>
+                    <li th:if="${currentUser != null}" class="user-menu-item">
+                        <a href="#" class="user-profile-link">
+                            <span th:text="${currentUser.namePerson}">Имя Пользователя</span>
+                            <form th:action="@{/logout}" method="post" class="logout-form">
+                                <button type="submit" class="logout-btn">Выйти</button>
+                            </form>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="header-img">
+                <h1>Добро пожаловать в кулинарный блог!</h1>
+                <p>Рецепты, статьи и вдохновение для ваших кулинарных экспериментов</p>
+            </div>
+        </header>
+
+        <main class="main">
+            <section class="main-section">
+                <h2>Рецепты дня</h2>
+                <div th:if="${recipesOfDay == null || recipesOfDay.isEmpty()}" class="empty">
+                    Нет доступных рецептов.
+                </div>
+                <div class="recipes-grid" th:if="${recipesOfDay != null}">
+                    <div th:each="recipe : ${recipesOfDay}" class="recipe-card">
+                        <img th:src="@{/{filename}(filename=${recipe.image})}"
+                             alt="картинка"/>
+                        <h3 th:text="${recipe.title}">Название рецепта</h3>
+                        <div class="recipe-meta">
+                            <span>Автор: </span>
+                            <span th:text="${recipe.author.namePerson}">Автор</span>
+                        </div>
+                        <a th:href="@{'/recipes/more-desc/'
+                         + ${recipe.id}}" class="recipe-link">Подробнее</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Кулинарный блог 2025</p>
+        </footer>
+    </div>
+    </body>
+</html>

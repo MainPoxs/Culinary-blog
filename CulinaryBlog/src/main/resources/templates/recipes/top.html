@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" th:href="@{/styles/recipes_styles/top_style.css}">
+    <title>TOP</title>
+</head>
+<body>
+<div class="main-container">
+    <a href="/index" class="home-link"><- На главную</a>
+    <h1>Топ рецептов по рейтингу</h1>
+
+    <div th:if="${topRecipes.isEmpty()}">
+        <p class="empty-message">Пока нет оценённых рецептов.</p>
+    </div>
+
+    <div th:if="${!topRecipes.isEmpty()}" class="top-recipes-grid">
+        <div th:each="row : ${topRecipes}" class="top-recipe-card">
+            <div class="recipe-preview">
+                <img th:src="@{/{filename}(filename=${row[0].image})}"
+                     alt="картинка"/>
+                <h3 th:text="${row[0].title}">Название</h3>
+                <div class="rating-info">
+                    <span>&#9733;</span>
+                    <span class="average-rating"
+                          th:text=" ${#numbers.formatDecimal(row[1], 1, 2)}">
+                    </span>
+                    <span class="vote-count"
+                          th:text="${row[0].ratings.size()} + ' голосов'">
+                    </span>
+                </div>
+
+                <p class="recipe-author" th:text="'Автор: ' + ${row[0].author.namePerson}">
+                    Автор
+                </p>
+            </div>
+            <a th:href="@{'/recipes/more-desc/' + ${row[0].id}}" class="btn-more">Подробнее</a>
+        </div>
+    </div>
+
+    <div class="back-link">
+        <a th:href="@{/recipes/list}" class="btn-more">← Все рецепты</a>
+    </div>
+</div>
+</body>
+</html>

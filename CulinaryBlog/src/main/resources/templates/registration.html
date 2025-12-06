@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org/">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/stylereg.css">
+    <title>Регистрация</title>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Регистрация</h2>
+        <div th:if="${param.error != null}" class="alert alert-error">
+            Ошибка регистрации.
+        </div>
+        <form method="post" th:action="@{/registration}">
+            <label for="namePerson">Имя пользователя:<br>
+                <input id="namePerson" type="text" name="namePerson" required>
+            </label><br><br>
+            <label for="email">Email:<br>
+                <input id="email" type="email" name="email" required>
+            </label><br><br>
+            <label for="username">Логин:<br>
+                <input id="username" type="text" name="username" required>
+            </label><br><br>
+            <label for="password">Пароль:<br>
+                <input id="password" type="password" name="password" required>
+            </label><br><br>
+            <button type="submit">Зарегистрироваться</button>
+        </form>
+        <div class="login-link">Уже есть аккаунт? <a href="/login">Войти</a></div>
+    <a href="/index" class="back-link"><- На главную</a>
+    </div>
+</body>
+
+</html>

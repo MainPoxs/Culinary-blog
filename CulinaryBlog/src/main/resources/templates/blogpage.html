@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="styles/styleblog.css">
+    <title>Мой блог</title>
+</head>
+<body>
+<div class="main-container">
+    <a href="/index" class="back-link"><- На главную</a>
+    <div th:if="${error != null}" class="alert-error">
+        <p th:text="${error}">Ваш блог временно заблокирован.</p>
+    </div>
+    <div th:if="${param.error != null}" class="alert-error">
+        У вас нет прав для этого действия.
+    </div>
+    <div class="top-section">
+        <h2>Мой кулинарный блог</h2>
+
+        <div class="user-info">
+            Вы вошли как: <span th:text="${currentUser.namePerson}"></span>
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="logout-link">Выйти</button>
+            </form>
+        </div>
+
+        <div th:if="${blog == null}" class="no-blog">
+            <p>У вас пока нет блога.</p>
+            <a href="/articlepage" class="btn-add">Создать блог</a>
+        </div>
+
+        <div th:if="${blog != null && error == null}" class="blog-section">
+            <h3 th:text="${blog.title}">Название блога</h3>
+            <p th:text="${blog.description} ?: 'Описание отсутствует'">Описание блога</p>
+            <div class="blog-actions">
+                <a th:href="@{'/edit-blog/' + ${blog.id}}" class="btn-edit">Редактировать</a>
+                <form th:action="@{/blog-delete}" method="post">
+                    <input type="hidden" name="blogId" th:value="${blog.id}">
+                    <button type="submit" class="btn-delete">Удалить блог</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div th:if="${blog != null && !blog.recipes.isEmpty() && error == null}" class="recipes-section">
+        <h3>Мои рецепты (<span th:text="${blog.recipes.size()}">0</span>)</h3>
+        <div class="recipes-grid">
+            <div th:each="recipe : ${blog.recipes}" class="recipe-card">
+                <h4 th:text="${recipe.title}">Название рецепта</h4>
+                <div class="recipe-img_desc">
+                <img th:src="@{/{filename}(filename=${recipe.image})}"
+                     alt="картинка"/>
+                <p class="recipe-desc" th:text="${recipe.description} ?: 'Без описания'">Описание</p>
+                </div>
+                <div class="recipe-details">
+                    <h5>Ингредиенты:</h5>
+                    <p class="recipe-ingredients" th:text="${recipe.ingredients}">Ингредиенты</p>
+                </div>
+                <div class="recipe-details">
+                    <h5>Инструкции:</h5>
+                    <p class="recipe-instructions" th:text="${recipe.instructions}">Инструкции</p>
+                </div>
+                <div class="recipe-actions">
+                    <a th:href="@{'/recipe-edit/' + ${recipe.id}}" class="btn-edit">Редактировать</a>
+                    <form th:action="@{/recipe/delete}" method="post">
+                        <input type="hidden" name="recipeId" th:value="${recipe.id}">
+                        <button type="submit" class="btn-delete">Удалить</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div th:if="${blog != null && blog.recipes.isEmpty()}" class="empty">
+        <p>У вас пока нет рецептов.</p>
+    </div>
+    <div class="actions" th:if="${blog != null && error == null}">
+        <a href="/recipepage" class="btn-add">Добавить рецепт</a>
+    </div>
+</div>
+</body>
+</html>

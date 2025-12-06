@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org/">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/styles/admin_styles/users.css}">
+    <title>Управление пользователями</title>
+</head>
+<body>
+
+<div class="header">
+    <span>Администратор: <strong th:text="${currentUser.namePerson}"></strong></span>
+    <form th:action="@{/logout}" method="post">
+        <a href="/index" class="home-link"><- На главную</a>
+        <button type="submit" class="logout-link">Выйти</button>
+    </form>
+</div>
+
+<div class="actions">
+    <a href="/admin/users_add" class="btn">Добавить пользователя</a>
+</div>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Имя</th>
+        <th>Email</th>
+        <th>Роль</th>
+        <th>Статус</th>
+        <th>Действия</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="user : ${users}">
+        <td th:text="${user.id}"></td>
+        <td th:text="${user.namePerson}"></td>
+        <td th:text="${user.email}"></td>
+        <td th:text="${user.role.roleName}"></td>
+        <td>
+            <span th:if="${user.enabled}" class="status-active">Активен</span>
+            <span th:if="${!user.enabled}" class="status-blocked">Заблокирован</span>
+        </td>
+        <td class="user-actions">
+            <a th:href="@{'/admin/users_edit/' + ${user.id}}">Редактировать</a>
+            <form th:action="@{/user/delete}" method="post">
+                <input type="hidden" name="id" th:value="${user.id}">
+                <button type="submit">Удалить</button>
+            </form>
+            <a th:if="${user.enabled}" th:href="@{'/admin/users/block/' +
+            ${user.id}}">Заблокировать</a>
+            <a th:if="${!user.enabled}" th:href="@{'/admin/users/unblock/' +
+            ${user.id}}">Разблокировать</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<a th:href="@{/admin/adminpage}" class="back-link">← Назад к панели администратора</a>
+
+</body>
+</html>

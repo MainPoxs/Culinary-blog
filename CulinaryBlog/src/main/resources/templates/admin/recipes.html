@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org/">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" th:href="@{/styles/admin_styles/recipes.css}">
+  <title>Управление рецептами</title>
+</head>
+<body>
+<div class="header">
+  <span>Администратор: <strong th:text="${currentUser.namePerson}"></strong></span>
+  <form th:action="@{/logout}" method="post" style="display:inline;">
+    <a href="/index" class="home-link"><- На главную</a>
+    <button type="submit" class="logout-btn">Выйти</button>
+  </form>
+</div>
+
+<div class="actions">
+  <a href="/admin/recipes_add" class="btn">Добавить рецепт</a>
+</div>
+
+<table>
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Название</th>
+    <th>Автор</th>
+    <th>Блог</th>
+    <th>Статус</th>
+    <th>Действия</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="recipe : ${recipes}">
+    <td th:text="${recipe.id}"></td>
+    <td th:text="${recipe.title}"></td>
+    <td th:text="${recipe.author.namePerson}"></td>
+    <td th:text="${recipe.blog?.title ?: '—'}"></td>
+    <td>
+      <span th:if="${recipe.blocked == null || !recipe.blocked}" class="status-active">Активен</span>
+      <span th:if="${recipe.blocked}" class="status-blocked">Заблокирован</span>
+    </td>
+    <td>
+      <a th:href="@{'/admin/recipes_edit/' + ${recipe.id}}">Редактировать</a>
+
+      <form th:action="@{/admin/recipes/delete}" method="post" style="display:inline;">
+        <input type="hidden" name="id" th:value="${recipe.id}">
+        <button type="submit">Удалить</button>
+      </form>
+
+      <a th:if="${recipe.blocked == null || !recipe.blocked}"
+         th:href="@{'/admin/recipes/block/' + ${recipe.id}}"
+         style="margin-left: 8px;">Заблокировать</a>
+
+      <a th:if="${recipe.blocked}"
+         th:href="@{'/admin/recipes/unblock/' + ${recipe.id}}"
+         style="margin-left: 8px;">Разблокировать</a>
+    </td>
+  </tr>
+  </tbody>
+</table>
+<a th:href="@{/admin/adminpage}">← Назад к панели</a>
+
+</body>
+</html>

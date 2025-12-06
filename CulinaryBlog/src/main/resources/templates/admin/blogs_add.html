@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" type="text/css" th:href="@{/styles/admin_styles/blogs_add.css}">
+  <title>Добавление блога</title>
+</head>
+<body>
+<div class="header">
+  <span>Администратор: <strong th:text="${currentUser.namePerson}"></strong></span>
+  <form th:action="@{/logout}" method="post" >
+    <a href="/index" class="home-link"><- На главную</a>
+    <button type="submit" class="logout-btn">Выйти</button>
+  </form>
+</div>
+
+<h2>Добавить новый блог</h2>
+<form th:action="@{/admin/blogs_add}" method="post" th:object="${blog}">
+  <div class="form-group">
+    <label for="title">Название блога:</label>
+    <input type="text" id="title" name="title"
+           required minlength="3" maxlength="255">
+  </div>
+
+  <div class="form-group">
+    <label for="description">Описание:</label>
+    <textarea id="description" name="description" rows="5" cols="50"></textarea>
+  </div>
+
+  <div class="form-group">
+    <label for="authorId">Автор:</label>
+    <select id="authorId" name="authorId" required>
+      <option value="">— Выберите автора —</option>
+      <option th:each="user : ${users}"
+              th:value="${user.id}"
+              th:text="${user.namePerson + ' (' + user.email + ')'}">
+      </option>
+    </select>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit">Создать блог</button>
+    <a th:href="@{/admin/blogs}" class="btn-cancel">Отмена</a>
+  </div>
+</form>
+</body>
+</html>

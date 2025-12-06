@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/styles/styleedit.css}">
+    <title>Редактирование блога</title>
+</head>
+<body>
+<div class="blog-container">
+    <h2>Редактировать блог</h2>
+    <a href="/blogpage" class="back-link">← Назад к блогу</a>
+
+    <form th:action="@{/edit-blog}" method="post" class="create-blog-form">
+        <label for="title">Название блога</label>
+        <input id="title" type="text" name="title"
+               th:value="${blog.title}" required>
+        <label for="description">Описание</label>
+        <textarea id="description" name="description"
+               th:text="${blog.description}" required></textarea>
+        <div class="form-actions">
+            <button type="submit">Сохранить</button>
+        </div>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/styles/editRecipe.css}">
+    <title>Редактирование рецепта</title>
+</head>
+<body>
+<div class="blog-container">
+    <h2>Редактировать рецепт</h2>
+    <a href="/blogpage" class="back-link">← Назад к блогу</a>
+
+    <!-- enctype="multipart/form-data" для загрузки файлов -->
+    <form th:action="@{/recipe-edit}" method="post"
+          enctype="multipart/form-data" class="create-blog-form">
+        <input type="hidden" name="id" th:value="${recipe.id}" />
+        <label for="title">Название рецепта</label>
+        <input id="title" type="text" name="title" th:value="${recipe.title}" required>
+
+        <!-- accept="image/*" ограничивает выбор только изображениями -->
+        <label for="image">Изображение рецепта</label>
+        <input id="image" type="file" name="uploadedImage" accept="image/*">
+
+        <label for="description">Краткое описание</label>
+        <textarea id="description" name="description"
+                  th:text="${recipe.description}" rows="3" required></textarea>
+
+        <label for="ingredients">Ингредиенты</label>
+        <textarea id="ingredients" name="ingredients"
+                  th:text="${recipe.ingredients}" rows="6" required></textarea>
+
+        <label for="instructions">Инструкции</label>
+        <textarea id="instructions" name="instructions"
+                  th:text="${recipe.instructions}" rows="8" required></textarea>
+
+        <div class="form-actions">
+            <button type="submit">Сохранить</button>
+        </div>
+    </form>
+</div>
+</body>
+</html>

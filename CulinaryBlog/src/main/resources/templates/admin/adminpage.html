@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org/">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/styles/admin_styles/home.css}">
+    <title>Администратор</title>
+</head>
+<body>
+
+<div class="header">
+    <span>Администратор: <strong th:text="${currentUser.namePerson}"></strong></span>
+    <form th:action="@{/logout}" method="post">
+        <a href="/index" class="back-link"><- На главную</a>
+        <button type="submit" class="logout-link">Выйти</button>
+    </form>
+</div>
+
+<div class="dashboard">
+    <a href="/admin/users" class="card">Управление пользователями</a>
+    <a href="/admin/blogs" class="card">Управление блогами</a>
+    <a href="/admin/recipes" class="card">Управление рецептами</a>
+</div>
+
+</body>
+</html>

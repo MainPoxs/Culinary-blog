@@ -1,0 +1,184 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Фон */
+body {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    color: #d4b87f;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+    background-image: url(/image/back_reg.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    position: relative;
+}
+
+/* Затемнение фона */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: -1;
+}
+
+/* Контейнер */
+.blog-container {
+    width: 100%;
+    max-width: 720px;
+    background: rgba(25, 25, 25, 0.84);
+    border-radius: 20px;
+    padding: 40px;
+    border: 1px solid rgba(119, 176, 69, 0.35);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Заголовок */
+h2 {
+    font-weight: 700;
+    margin-bottom: 32px;
+    font-style: italic;
+    color: #f5e2b8;
+    font-size: 2.2rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Ссылка "назад" */
+.back-link {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: #77b045;
+    text-decoration: none;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* Форма */
+.create-blog-form {
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin: 22px 0 10px;
+    font-style: italic;
+    font-weight: 500;
+    color: #e8d3a0;
+    font-size: 1.1rem;
+}
+
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #467b25;
+    border-radius: 10px;
+    font-size: 16px;
+    background-color: transparent;
+    color: #e8d3a0;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    transition: all 0.3s ease;
+    line-height: 1.5;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+    outline: none;
+    border-color: #77b045;
+    box-shadow: 0 0 0 3px rgba(119, 176, 69, 0.35);
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+#ingredients,
+#instructions {
+    min-height: 160px;
+}
+
+/* Кнопки */
+.form-actions {
+    margin-top: 28px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 14px 32px;
+    background: linear-gradient(to right, #467b25, #77b045);
+    color: #272a28;
+    border: none;
+    border-radius: 10px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+button:hover {
+    opacity: 0.95;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+/* Адаптивность */
+@media (max-width: 600px) {
+    .blog-container {
+        padding: 25px 20px;
+    }
+
+    h2 {
+        font-size: 1.9rem;
+        margin-bottom: 24px;
+    }
+
+    label {
+        font-size: 1rem;
+        margin-top: 18px;
+    }
+
+    input[type="text"],
+    textarea {
+        padding: 12px;
+        font-size: 15px;
+    }
+
+    button {
+        padding: 12px 24px;
+        font-size: 17px;
+        width: 100%;
+        max-width: 250px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+}

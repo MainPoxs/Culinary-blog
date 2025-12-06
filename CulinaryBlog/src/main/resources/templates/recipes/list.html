@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" th:href="@{/styles/recipes_styles/list_style.css}">
+    <title>Все рецепты</title>
+</head>
+<body>
+<div class="main-container">
+  <h1>Все рецепты</h1>
+
+  <a href="/index" class="back-link"><- На главную</a>
+
+  <div class="search-box">
+    <form th:action="@{/recipes/list}" method="get">
+      <div class="search-wrapper">
+        <input type="text" name="search"
+               th:value="${searchQuery}"
+               placeholder="Поиск по названию..."
+               class="search-input" />
+        <button type="submit" class="search-button">
+          Найти
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div th:if="${!recipes.isEmpty()}" class="recipes-section">
+    <div class="recipes-grid">
+      <div th:each="recipe : ${recipes}" class="recipe-card">
+        <h4 th:text="${recipe.title}">Название рецепта</h4>
+        <img th:src="@{/{filename}(filename=${recipe.image})}"
+             alt="картинка"/>
+        <p class="recipe-desc" th:text="${recipe.description} ?: 'Без описания'">Описание</p>
+        <div class="recipe-details">
+          <h5>Ингредиенты:</h5>
+          <p class="recipe-ingredients" th:text="${recipe.ingredients} ?: 'Не указаны'">Ингредиенты</p>
+        </div>
+        <div class="recipe-actions">
+          <a th:href="@{'/recipes/more-desc/' + ${recipe.id}}" class="btn-more">Подробнее</a>
+        </div>
+
+        <div th:if="${currentUser != null}" class="rating-section" style="margin-top: 12px;">
+          <form th:action="@{'/recipes/list/score/' + ${recipe.id}}" method="post">
+            <label for="score">Ваша оценка:</label>
+            <select id="score" name="score" required>
+              <option value="">--</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+            <button type="submit">Оценить</button>
+          </form>
+        </div>
+
+        <div th:if="${currentUser != null}">
+          <form th:action="@{'/recipes/list/' + ${recipe.id}}" method="post">
+            <textarea name="content" placeholder="Оставьте комментарий..." required></textarea>
+            <button type="submit">Комментировать</button>
+          </form>
+        </div>
+
+        <div class="comments-section">
+          <h5>Комментарии:</h5>
+          <div th:if="${recipe.comments != null && !recipe.comments.empty}">
+            <div th:each="comment : ${recipe.comments}" class="comment-item">
+              <div class="comment-author" th:text="${comment.user.namePerson}">Автор</div>
+              <div class="comment-content" th:text="${comment.content}">Текст</div>
+              <div class="comment-date"
+                   th:text="${#temporals.format(comment.createdAt, 'dd.MM.yyyy HH:mm')}">Дата</div>
+            </div>
+          </div>
+          <p th:if="${recipe.comments == null || recipe.comments.empty}" class="no-comments">
+            Комментариев пока нет.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
+
+
+
